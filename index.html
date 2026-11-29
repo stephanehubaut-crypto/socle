@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOCLE – Formation entrepôt par le jeu | Stéphane Hubaut Consulting</title>
+<meta name="description" content="SOCLE : jeu de mise en situation en ligne pour ancrer les bons réflexes sécurité, qualité et exploitation en entrepôt, avec traçabilité pour l'encadrement.">
+<link rel="stylesheet" href="logos.css">
+<style>
+  :root{
+    --bleu:#1c2b45; --bleu2:#273a5c; --orange:#ec7a22; --orange-clair:#fdf1e7;
+    --texte:#26303d; --gris:#5e6875; --fond:#f6f7f9; --blanc:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--texte);line-height:1.6;background:var(--blanc)}
+  a{color:var(--orange)}
+  .conteneur{max-width:1100px;margin:0 auto;padding:0 24px}
+
+  /* En-tête */
+  header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid #e6e8ec;backdrop-filter:blur(6px)}
+  .barre{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .barre img{height:46px}
+  nav a{color:var(--bleu);text-decoration:none;font-weight:600;margin-left:22px;font-size:.95rem}
+  nav a:hover{color:var(--orange)}
+  nav a.btn{background:var(--orange);color:#fff;padding:9px 18px;border-radius:6px}
+  nav a.btn:hover{background:#d4691a;color:#fff}
+  @media(max-width:760px){nav a:not(.btn){display:none}}
+
+  /* Bandeau */
+  .hero{background:linear-gradient(135deg,var(--bleu) 0%,var(--bleu2) 100%);color:#fff;padding:80px 0 70px}
+  .hero .grille{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center}
+  .etiquette{display:inline-block;background:var(--orange);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:4px;margin-bottom:22px}
+  .hero h1{font-size:2.5rem;line-height:1.2;margin-bottom:22px}
+  .hero p{font-size:1.08rem;opacity:.9;margin-bottom:30px}
+  .hero .logo-socle{background:#fff;border-radius:14px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  .hero .logo-socle img{width:100%;display:block}
+  .bouton{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:6px;border:0;cursor:pointer;font-size:1rem}
+  .bouton:hover{background:#d4691a}
+  .bouton.secondaire{background:transparent;border:2px solid #fff;margin-left:12px}
+  .bouton.secondaire:hover{background:rgba(255,255,255,.1)}
+  @media(max-width:860px){.hero .grille{grid-template-columns:1fr}.hero h1{font-size:1.9rem}.hero .logo-socle{max-width:380px}}
+
+  /* Sections */
+  section{padding:76px 0}
+  section.gris{background:var(--fond)}
+  h2{font-size:1.9rem;color:var(--bleu);margin-bottom:12px}
+  h2::after{content:"";display:block;width:56px;height:4px;background:var(--orange);margin-top:12px;border-radius:2px}
+  .intro{color:var(--gris);max-width:760px;margin-bottom:40px}
+
+  .cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .carte{background:#fff;border-radius:10px;padding:26px;border-left:4px solid var(--orange);box-shadow:0 2px 10px rgba(28,43,69,.07)}
+  .carte h3{color:var(--bleu);font-size:1.1rem;margin-bottom:8px}
+  .carte p{color:var(--gris);font-size:.96rem}
+
+  .deux-col{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media(max-width:760px){.deux-col{grid-template-columns:1fr}}
+  .bloc{background:#fff;border:1px solid #e6e8ec;border-radius:10px;overflow:hidden}
+  .bloc h3{background:var(--bleu);color:#fff;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;padding:14px 22px}
+  .bloc ul{list-style:none;padding:12px 22px 18px}
+  .bloc li{padding:10px 0 10px 28px;position:relative;border-bottom:1px solid #f0f1f3}
+  .bloc li:last-child{border-bottom:0}
+  .bloc li::before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:700}
+
+  .etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:etape}
+  @media(max-width:760px){.etapes{grid-template-columns:1fr}}
+  .etape{background:#fff;border-radius:10px;padding:28px 24px;text-align:center;box-shadow:0 2px 10px rgba(28,43,69,.07)}
+  .etape::before{counter-increment:etape;content:counter(etape);display:flex;align-items:center;justify-content:center;width:46px;height:46px;margin:0 auto 14px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;font-size:1.2rem}
+  .etape h3{color:var(--bleu);margin-bottom:6px}
+  .etape p{color:var(--gris);font-size:.95rem}
+
+  /* Une journée avec SOCLE */
+  .journee{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:860px){.journee{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.journee{grid-template-columns:1fr}}
+  .moment{background:#fff;border-radius:10px;padding:22px;border-top:4px solid var(--bleu);box-shadow:0 2px 10px rgba(28,43,69,.07)}
+  .moment .num{color:var(--orange);font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+  .moment blockquote{font-style:italic;color:var(--gris);margin-top:8px}
+  .quiz{background:var(--bleu);color:#fff;border-radius:10px;padding:22px}
+  .quiz .num{color:var(--orange)}
+  .quiz p.q{margin:8px 0 12px;font-weight:600}
+  .quiz .rep{background:rgba(255,255,255,.1);border-radius:6px;padding:8px 12px;margin-bottom:6px;font-size:.92rem}
+  .quiz .rep.ok{background:#2e8b57}
+  .quiz .score{text-align:right;font-weight:700;color:#7fe0a5;font-size:.9rem;margin-top:6px}
+
+  .gagnants{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+  @media(max-width:760px){.gagnants{grid-template-columns:1fr}}
+  .gagnant{text-align:center;padding:26px;background:var(--orange-clair);border-radius:10px}
+  .gagnant .role{font-weight:700;color:var(--bleu);font-size:1.05rem;margin-bottom:6px}
+  .gagnant p{color:var(--gris);font-size:.95rem}
+  .slogan{text-align:center;font-size:1.3rem;font-weight:700;color:var(--bleu);margin-top:36px}
+
+  /* Contact */
+  .contact{background:linear-gradient(135deg,var(--bleu) 0%,var(--bleu2) 100%);color:#fff}
+  .contact h2{color:#fff}
+  .contact .intro{color:rgba(255,255,255,.85)}
+  .contact .grille{display:grid;grid-template-columns:1fr 1.3fr;gap:48px}
+  @media(max-width:860px){.contact .grille{grid-template-columns:1fr}}
+  .coord p{margin-bottom:14px}
+  .coord a{color:#fff;text-decoration:none;font-weight:600}
+  .coord a:hover{color:var(--orange)}
+  form{background:#fff;color:var(--texte);border-radius:12px;padding:30px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  .champs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.champs{grid-template-columns:1fr}}
+  label{display:block;font-size:.85rem;font-weight:600;color:var(--bleu);margin-bottom:4px}
+  input,textarea{width:100%;padding:11px 12px;border:1px solid #cfd4db;border-radius:6px;font:inherit;font-size:.95rem}
+  input:focus,textarea:focus{outline:2px solid var(--orange);border-color:transparent}
+  textarea{min-height:130px;resize:vertical}
+  .plein{grid-column:1/-1}
+  .piege{position:absolute;left:-9999px}
+  #message-envoi{margin-top:14px;font-weight:600;display:none}
+  #message-envoi.ok{color:#2e8b57;display:block}
+  #message-envoi.erreur{color:#c0392b;display:block}
+
+  .avertissement{font-size:.85rem;color:var(--gris);text-align:center;padding:26px 0;background:var(--fond)}
+  footer{background:#111b2c;color:rgba(255,255,255,.7);text-align:center;padding:26px 0;font-size:.88rem}
+  footer img{height:40px;background:#fff;border-radius:6px;padding:4px 8px;margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<!-- ============ EN-TÊTE ============ -->
+<header>
+  <div class="conteneur barre">
+    <a href="#"><span class="logo-sh" role="img" aria-label="Stéphane Hubaut Consulting" style="height:46px"></span></a>
+    <nav>
+      <a href="#benefices">Bénéfices</a>
+      <a href="#concretement">Concrètement</a>
+      <a href="#journee">Une journée avec SOCLE</a>
+      <a href="#contact" class="btn">Demander une démo</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ BANDEAU PRINCIPAL ============ -->
+<section class="hero">
+  <div class="conteneur grille">
+    <div>
+      <span class="etiquette">SOCLE · Formation entrepôt · Des jeux et questions en ligne</span>
+      <h1>Ancrer les bons réflexes sécurité, qualité et exploitation — sans immobiliser vos équipes en salle</h1>
+      <p>Turnover, intérim, horaires décalés, sites dispersés : les rappels oraux des consignes restent inégaux et ne laissent aucune trace. SOCLE est un jeu de mise en situation, accessible en quelques secondes, qui simule les situations à risques jusqu'à ce qu'elles soient maîtrisées — et qui laisse une preuve exploitable par l'encadrement.</p>
+      <a href="#contact" class="bouton">Demander une démonstration</a>
+      <a href="#benefices" class="bouton secondaire">En savoir plus</a>
+    </div>
+    <div class="logo-socle"><span class="img-socle" role="img" aria-label="SOCLE – Apprendre les bons réflexes métiers"></span></div>
+  </div>
+</section>
+
+<!-- ============ CE QUE CELA CHANGE ============ -->
+<section id="benefices">
+  <div class="conteneur">
+    <h2>Ce que cela change pour vous</h2>
+    <p class="intro">Thèmes et questions à personnaliser : accueil des nouveaux arrivants, prévention des risques, sécurité et EPI, comportements en équipe, comportements au travail…</p>
+    <div class="cartes">
+      <div class="carte">
+        <h3>Preuve et traçabilité</h3>
+        <p>Historique nominatif des sessions, exportable en CSV/Excel : une base concrète pour vos audits et démarches qualité.</p>
+      </div>
+      <div class="carte">
+        <h3>Rattachement au budget formation</h3>
+        <p>Chaque connexion est horodatée ; cumulé sur une période, ce temps devient une ligne chiffrable au même titre qu'une formation professionnelle.</p>
+      </div>
+      <div class="carte">
+        <h3>Intégration rapide</h3>
+        <p>Apprentissage rapide des nouveaux arrivants et intérimaires sans mobilisation permanente d'un formateur.</p>
+      </div>
+      <div class="carte">
+        <h3>Pilotage multi-sites</h3>
+        <p>Mêmes questions et explications partout ; résultats comparés par site, service et profil pour prioriser vos actions.</p>
+      </div>
+      <div class="carte">
+        <h3>Accessible partout</h3>
+        <p>Utilisable sur téléphone portable, tablette ou PC, sans installation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONCRÈTEMENT ============ -->
+<section id="concretement" class="gris">
+  <div class="conteneur">
+    <h2>Concrètement</h2>
+    <p class="intro">Un outil simple pour les opérateurs, des données utiles pour l'encadrement.</p>
+    <div class="deux-col">
+      <div class="bloc">
+        <h3>Pour les équipes</h3>
+        <ul>
+          <li>Un code personnel, aucun compte à créer</li>
+          <li>Sessions de quelques minutes</li>
+          <li>Récompense au palier atteint</li>
+          <li>Accessible sur téléphone, tablette et PC</li>
+        </ul>
+      </div>
+      <div class="bloc">
+        <h3>Pour l'encadrement</h3>
+        <ul>
+          <li>Récapitulatif par participant et par groupe</li>
+          <li>Les thèmes en difficulté sont identifiés</li>
+          <li>Import/export des résultats obtenus (Excel)</li>
+          <li>Aucune installation à déployer</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 style="margin-top:64px">Mise en œuvre</h2>
+    <p class="intro">Un démarrage maîtrisé, sans dépendance technique.</p>
+    <div class="etapes">
+      <div class="etape">
+        <h3>Pilote</h3>
+        <p>En quelques jours, sur une vingtaine de participants.</p>
+      </div>
+      <div class="etape">
+        <h3>Déploiement</h3>
+        <p>Par import en masse des équipes.</p>
+      </div>
+      <div class="etape">
+        <h3>Paramétrage</h3>
+        <p>Entièrement autonome, sans technicien.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UNE JOURNÉE AVEC SOCLE ============ -->
+<section id="journee">
+  <div class="conteneur">
+    <h2>Une journée avec SOCLE</h2>
+    <p class="intro">Comment un petit jeu change une journée d'entrepôt.</p>
+    <div class="journee">
+      <div class="moment">
+        <div class="num">1. L'accueil</div>
+        <blockquote>« Bienvenue dans l'équipe ! Voici tes EPI… et ton code personnel SOCLE. »</blockquote>
+      </div>
+      <div class="moment">
+        <div class="num">2. Le code personnel</div>
+        <blockquote>« Un code d'accès… et c'est parti, pas de compte à créer ! »</blockquote>
+      </div>
+      <div class="moment">
+        <div class="num">3. Pause café</div>
+        <blockquote>« Deux minutes avant la reprise… une partie de SOCLE ? »</blockquote>
+      </div>
+      <div class="quiz">
+        <div class="num">4. En jeu</div>
+        <p class="q">Un chariot recule près de vous. Vous :</p>
+        <div class="rep ok">Vous reculez, hors de la zone</div>
+        <div class="rep">Vous criez pour prévenir</div>
+        <div class="rep">Vous continuez votre tâche</div>
+        <div class="score">Bonne réponse · +10</div>
+      </div>
+      <div class="moment">
+        <div class="num">5. Fin de journée</div>
+        <blockquote>« Beau travail aujourd'hui et zéro accident sur le site ! »</blockquote>
+      </div>
+      <div class="moment">
+        <div class="num">6. Bilan</div>
+        <blockquote>Un réflexe de plus, un risque de moins.</blockquote>
+      </div>
+    </div>
+
+    <p class="slogan">SOCLE : gagnant pour le terrain, gagnant pour l'entreprise.</p>
+    <div class="gagnants">
+      <div class="gagnant">
+        <div class="role">Le directeur</div>
+        <p>« Le personnel est bien formé. » Il est confiant car ses collaborateurs sont bien formés.</p>
+      </div>
+      <div class="gagnant">
+        <div class="role">Le responsable formation</div>
+        <p>« Je maîtrise le plan de formation. » Grâce aux données collectées, il personnalise le plan de formation.</p>
+      </div>
+      <div class="gagnant">
+        <div class="role">Le comptable</div>
+        <p>« Je maîtrise les coûts. » Il valorise les coûts sur le budget formation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="contact">
+  <div class="conteneur grille">
+    <div class="coord">
+      <h2>Rencontrons-nous</h2>
+      <p class="intro">Je vous propose une courte démonstration et un échange sur la façon dont SOCLE pourrait s'articuler avec vos obligations et votre budget de formation — sans engagement.</p>
+      <p><strong>Stéphane Hubaut</strong><br>Formateur Conseil – SOCLE</p>
+      <p>✉ <a href="mailto:stephane.hubaut@gmail.com">stephane.hubaut@gmail.com</a></p>
+      <p>☎ <a href="tel:+33619854473">06 19 85 44 73</a></p>
+      <p>STEPHANE HUBAUT Consulting<br>23 T Rue Louise Aglaée Crette<br>94400 Vitry-sur-Seine</p>
+    </div>
+
+    <!-- Le formulaire envoie un e-mail à l'adresse ci-dessous via le service gratuit FormSubmit -->
+    <form id="formulaire" action="https://formsubmit.co/stephane.hubaut@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Nouvelle demande depuis le site SOCLE">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" class="piege" tabindex="-1" autocomplete="off">
+      <div class="champs">
+        <div><label for="nom">Nom et prénom *</label><input id="nom" name="Nom" required></div>
+        <div><label for="societe">Société</label><input id="societe" name="Société"></div>
+        <div><label for="email">E-mail *</label><input id="email" type="email" name="email" required></div>
+        <div><label for="tel">Téléphone</label><input id="tel" type="tel" name="Téléphone"></div>
+        <div class="plein"><label for="message">Votre message *</label><textarea id="message" name="Message" required placeholder="Nombre de sites, effectifs, besoin de démonstration…"></textarea></div>
+        <div class="plein"><button type="submit" class="bouton">Envoyer ma demande</button></div>
+      </div>
+      <p id="message-envoi"></p>
+    </form>
+  </div>
+</section>
+
+<div class="avertissement">
+  <div class="conteneur">
+    SOCLE mesure des réponses et une participation ; il ne remplace ni la formation réglementaire obligatoire ni les habilitations (par exemple CACES).<br>
+    Connexions horodatées et résultats : une preuve exploitable pour valoriser l'action sur votre budget de formation.
+  </div>
+</div>
+
+<footer>
+  <div class="conteneur">
+    <span class="logo-sh" role="img" aria-label="Stéphane Hubaut Consulting" style="height:40px;background-color:#fff;border-radius:6px;padding:4px 8px;margin-bottom:10px;box-sizing:content-box"></span><br>
+    STEPHANE HUBAUT Consulting – 23 T Rue Louise Aglaée Crette – 94400 Vitry-sur-Seine – Tél. 06 19 85 44 73
+  </div>
+</footer>
+
+<script>
+  // Envoi du formulaire sans quitter la page
+  document.getElementById('formulaire').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const f = e.target, info = document.getElementById('message-envoi'), btn = f.querySelector('button');
+    btn.disabled = true; btn.textContent = 'Envoi en cours…'; info.className = '';
+    try {
+      const r = await fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f)
+      });
+      const d = await r.json();
+      if (!r.ok || d.success === 'false' || d.success === false) throw new Error(d.message || 'Erreur');
+      info.textContent = 'Merci, votre message a bien été envoyé. Je vous réponds rapidement.';
+      info.className = 'ok'; f.reset();
+    } catch (err) {
+      info.textContent = "L'envoi n'a pas abouti. Écrivez-moi directement à stephane.hubaut@gmail.com.";
+      info.className = 'erreur';
+    }
+    btn.disabled = false; btn.textContent = 'Envoyer ma demande';
+  });
+</script>
+</body>
+</html>
